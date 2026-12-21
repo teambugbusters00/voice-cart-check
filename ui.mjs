@@ -2,11 +2,15 @@ const VOICE_PROMPTS = {"clarify":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAA
 import {evaluate,speechBudgetDecision,spokenBudget} from './engine.mjs';
 const by=id=>document.getElementById(id);
 const transcript=by('transcript'), speech=by('speech-status'), output=by('status');
-let voiceSample=null, player=null, heard=null, revision=0;
+let voiceSample=null, player=null, heard=null, revision=0, keyboardMode=false;
 const cash=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
 function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
-function clear(status='Request changed. Check it again.'){
- revision++; output.textContent=status;
+function visualState(label,state='idle',empty=false){
+ const badge=by('cart-state');badge.textContent=label;badge.dataset.state=state;
+ by('empty-cart').hidden=!empty;
+}
+function clear(status='Review the transcript to see what matches.'){
+ revision++; output.textContent=status;visualState('Waiting for request','idle',true);
  if(player){player.pause();player=null;}
  voiceSample=null;by('hear').hidden=true;
  by('fields').replaceChildren();by('fields').hidden=true;
@@ -24,7 +28,8 @@ function paint(result,source){
  for(const [label,value] of terms)by('fields').append(node('dt',label),node('dd',value||'—'));
  by('fields').hidden=false;
  if(result.state==='clarify'){
-   output.textContent='Held for clarification. No cart was created.';
+   visualState('Needs confirmation','clarify');
+   output.textContent='Nothing was added. Confirm or correct the request first.';
    by('questions').replaceChildren(...result.questions.map(item=>node('li',item)));
    by('questions').hidden=false;
    if(result.budgetOptions?.length){voiceSample=result.budgetOptions.length>1?'clarify':'verify';by('hear').textContent='सवाल सुनें';by('hear').hidden=false;}
@@ -57,7 +62,8 @@ function paint(result,source){
    }
    return;
  }
- if(result.state==='no_match'){output.textContent='No catalog item meets every constraint. Nothing was added.';return;}
+ if(result.state==='no_match'){visualState('No matches','no_match');output.textContent='No catalog item meets every constraint. Nothing was added.';return;}
+ visualState('Ready to choose','ready');
  voiceSample='confirm';by('hear').textContent='जवाब सुनें';by('hear').hidden=false;
  output.textContent=result.options.length+' matching demo items. Verify budget, size and exclusions, then choose one.';
  for(const item of result.options){
@@ -65,58 +71,87 @@ function paint(result,source){
    button.append(node('span',item.name+' · '+item.color+(item.size?' · size '+item.size:'')),node('strong',cash.format(item.price)));
    button.addEventListener('click',()=>{
      by('cart').replaceChildren(node('strong','Mock cart · '+item.name),node('div',cash.format(item.price)+' total. No order or payment was made.'));
-     by('cart').hidden=false;
+     by('cart').hidden=false;visualState('Item selected','cart');
    });
    by('choices').append(button);
  }
 }
 by('query').addEventListener('submit',event=>{event.preventDefault();check(transcript.value);});
-transcript.addEventListener('input',()=>{heard=null;clear();});
+transcript.addEventListener('input',()=>{heard=keyboardMode?{source:transcript.value,alternatives:[]}:null;clear();});
 by('samples').addEventListener('click',event=>{
  const button=event.target.closest('button[data-example]');
  if(!button)return;
- heard=null;transcript.value=button.dataset.example;clear('Example loaded. Press Check request.');transcript.focus();
+ keyboardMode=false;heard=null;transcript.value=button.dataset.example;clear('Example loaded. Press Review request.');transcript.focus();
 });
+
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const mic=by('mic'),micLabel=by('mic-label');
+const microphoneErrors={
+ 'not-allowed':'Microphone permission is blocked. Allow it in the browser site settings or use your keyboard mic.',
+ 'service-not-allowed':'This browser is not letting the speech service run. Try opening the demo in Chrome, or use your keyboard mic.',
+ 'audio-capture':'Microphone unavailable. End any active voice call or recording, then try again.',
+ 'network':'The browser speech service did not connect. Try the keyboard mic or type the request.',
+ 'no-speech':'Nothing was heard. Try speaking closer to the mic, or use your keyboard mic.',
+ 'language-not-supported':'This browser does not support the selected speech language. Try the other language or your keyboard mic.'
+};
 if(!Recognition){
- by('mic').disabled=true; by('speech-lang').disabled=true;
- speech.textContent='Microphone transcription is not supported in this browser. Type or paste instead.';
+ mic.disabled=true;by('speech-lang').disabled=true;micLabel.textContent='Browser mic unavailable';
+ speech.textContent='This browser cannot transcribe audio here. Open in Chrome on Android, or use the keyboard microphone below.';
 }
 let recognition=null;
+function setListening(active){
+ mic.setAttribute('aria-pressed',String(active));micLabel.textContent=active?'Stop microphone':'Start microphone';
+}
 function listen(onResult){
  if(!Recognition)return;
- if(recognition){recognition.stop();return;}
+ if(recognition){try{recognition.stop();}catch{}return;}
+ if(player){player.pause();player=null;}
  const started=revision;
+ let instance,received=false,failed=false;
  try {
-   const instance=new Recognition();recognition=instance;
+   instance=new Recognition();recognition=instance;
    instance.lang=by('speech-lang').value;instance.interimResults=false;instance.maxAlternatives=3;
+   instance.onstart=()=>{if(recognition===instance)speech.textContent='Listening… Say your request, then pause.';};
    instance.onresult=event=>{
-     if(started!==revision)return;
+     if(started!==revision||recognition!==instance)return;
      const result=event.results[event.resultIndex??0];
-     if(!result)return;
-     const alternatives=Array.from(result,x=>x.transcript.slice(0,400));
-     if(alternatives.length)onResult(alternatives);
+     const alternatives=Array.from(result??[],x=>x.transcript.trim().slice(0,400)).filter(Boolean);
+     if(alternatives.length){received=true;onResult(alternatives);}
    };
-   instance.onerror=()=>{speech.textContent='Microphone or speech service unavailable. You can type or tap instead.';};
-   instance.onend=()=>{recognition=null;by('mic').textContent='Use microphone';};
-   instance.start();by('mic').textContent='Stop microphone';speech.textContent='Listening…';
- }catch{recognition=null;by('mic').textContent='Use microphone';speech.textContent='Microphone could not start. Type instead.';}
+   instance.onerror=event=>{
+     if(recognition!==instance)return;
+     failed=true;speech.textContent=microphoneErrors[event.error]??'Mic ended without a transcript. Try the keyboard mic or type.';
+   };
+   instance.onend=()=>{
+     if(recognition!==instance)return;
+     recognition=null;setListening(false);
+     if(!received&&!failed&&started===revision)speech.textContent='No transcript received. Try again, or use your keyboard mic.';
+   };
+   setListening(true);speech.textContent='Starting microphone…';instance.start();
+ }catch{recognition=null;setListening(false);speech.textContent='Microphone could not start. Check browser permission or use your keyboard mic.';}
 }
-by('mic').addEventListener('click',()=>listen(([source,...alternatives])=>{
- transcript.value=source;
+mic.addEventListener('click',()=>listen(([source,...alternatives])=>{
+ keyboardMode=false;transcript.value=source;
  heard={source,alternatives};
- clear('Speech transcribed. Check the text before running.');
- speech.textContent='Transcript ready. You can correct it.';
+ clear('Speech transcribed. Review it before choosing.');
+ speech.textContent='Transcript ready. Correct anything the mic got wrong.';
 }));
-
-by('hear').addEventListener('click',async ()=>{
- if(!voiceSample)return;
+by('keyboard-mic').addEventListener('click',()=>{
+ if(recognition){try{recognition.abort();}catch{}recognition=null;setListening(false);}
+ if(player){player.pause();player=null;}
+ keyboardMode=true;
+ if(transcript.value)heard={source:transcript.value,alternatives:[]};
+ speech.textContent='Tap the microphone on your phone’s keyboard to dictate. If your keyboard has no mic, type here.';
+ transcript.focus();
+});
+async function playPrompt(sample){
+ if(!sample)return;
+ if(recognition){speech.textContent='Stop the microphone before playing audio.';return;}
  if(player)player.pause();
- try {
-   const sample=voiceSample;
+ try{
    player=new Audio('data:audio/mpeg;base64,'+VOICE_PROMPTS[sample]);
    await player.play();
- } catch {
-   speech.textContent='Audio playback was blocked. The full result is shown in text.';
- }
-});
+ }catch{speech.textContent='Audio playback was blocked. Check media volume; the full result is also shown in text.';}
+}
+by('hear').addEventListener('click',()=>playPrompt(voiceSample));
+by('speaker-test').addEventListener('click',()=>playPrompt('verify'));
