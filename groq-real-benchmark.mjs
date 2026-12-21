@@ -31,7 +31,7 @@ async function subset(){
      const audio=Array.isArray(row?.audio)?row.audio[0]:row?.audio;
      if(typeof row?.speaker_id!=='string'||speakers.has(row.speaker_id)||typeof ref!=='string'||words(ref).length<5||
        !/[a-z]{2,}/i.test(ref)||!/\p{Script=Devanagari}/u.test(ref)||typeof audio?.src!=='string'||
-       !Number.isFinite(audio.duration)||audio.duration<1||audio.duration>14)continue;
+       words(ref).length>24||(Number.isFinite(audio.duration)&&(audio.duration<1||audio.duration>18)))continue;
      let u;try{u=new URL(audio.src);}catch{continue;}
      if(u.protocol!=='https:'||!(u.hostname==='huggingface.co'||u.hostname.endsWith('.huggingface.co')||u.hostname.endsWith('.hf.co')))continue;
      selected.push({row:row_idx,speaker:row.speaker_id,ref,url:u.href});speakers.add(row.speaker_id);break;
