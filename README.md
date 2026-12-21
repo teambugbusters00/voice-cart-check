@@ -16,8 +16,11 @@ This is an independent portfolio demo inspired by [Zave's public shopping produc
 
 ## Spoken guidance
 
-Press the Hindi listen button beside a result to hear a pre-generated, synthetic Hindi prompt. The prompts use [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), `hf_alpha`, rendered offline through Kokoro ONNX. They are bundled as small audio clips; the app does not call a voice API or send order content for speech synthesis. This is separate from speech recognition.
+Press the Hindi listen button beside a result to hear a pre-generated, synthetic Hindi prompt. The prompts use [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), `hf_alpha`, rendered offline through Kokoro ONNX. The bundled clips play immediately. On the public Render demo, clicking listen also fetches the matching fixed prompt from the optional Hugging Face / DeepInfra Kokoro service for subsequent playback. It never sends order content, transcripts, or microphone audio to that API. If the service is unavailable, the bundled clips continue to work. This is separate from speech recognition.
 
+### Optional hosted Kokoro voice
+Deploy `tts_service.py` as a Python web service with `pip install -r requirements-tts.txt`, `python tts_service.py`, and health check `/healthz`. Set `HF_TOKEN` as a server-side Render secret with Hugging Face Inference Providers permission. No token is needed for the bundled voice or cart. The endpoint accepts only preset prompts, caches successful audio, and allows at most six provider attempts per instance per UTC day. Set provider spending controls separately; the local limit resets on restart. Hindi voice support on the hosted provider must be verified with a real token.
+ 
 ## ASR test protocol
 
 The dataset is 20 authored shopping prompts (ten Hindi, ten English), each rendered in two conditions: clean synthetic speech and the same waveform with deterministic 10 dB added Gaussian noise. Both multilingual Whisper checkpoints (tiny and base) receive exactly the same 40 clips. The evaluator checks the parsed budget, shoe size, exclusions and the final state separately. Latency is decoding/inference on CPU with two threads and INT8; model loading and audio capture are excluded. This is not a human speech, storefront, or Android microphone benchmark.

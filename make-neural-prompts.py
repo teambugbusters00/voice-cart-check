@@ -10,6 +10,7 @@ session=ort.InferenceSession(".kokoro/model.onnx",sess_options=options,providers
 model=Kokoro.from_session(session,".kokoro/voices.bin")
 parts={
     "clarify":"मैंने दो अलग रकम सुनीं। कृपया अपना सही बजट चुनें।",
+    "verify":"कृपया सही बजट बोलकर या बटन दबाकर पुष्टि करें।",
     "confirm":"बजट, साइज़ और रंग एक बार जाँच लें। फिर अपनी पसंद का विकल्प चुनें।",
     "no_match":"इन शर्तों में कोई विकल्प नहीं मिला। मैंने कार्ट में कुछ नहीं डाला।",
     "walk_open":"पंद्रह सौ रुपये तक के रनिंग जूते, साइज़ आठ, सफ़ेद नहीं।",
