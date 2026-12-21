@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import {evaluate} from './engine.mjs';
 const input=process.argv[2]||'benchmark-raw.json';
 const output=process.argv[3]||'benchmark-results.json';
-const maxTokens=Number(process.argv[4]??40);
+const maxTokens=Number(process.argv[4]??0);
 const rows=JSON.parse(await readFile(input,'utf8')).map(row=>{
  const observed=evaluate(row.transcript), equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  return {...row,observed:{state:observed.state,...observed.constraints},checks:{
