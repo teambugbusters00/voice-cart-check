@@ -32,3 +32,5 @@ node score-asr.mjs
 ```
 
 Live prototype: https://voice-cart-check.onrender.com/
+
+[Measured Tiny vs Base comparison and limitations](BENCHMARK.md)
