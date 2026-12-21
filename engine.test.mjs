@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { evaluate } from './engine.mjs';
+test('mixed-language request keeps INR amount, size and excluded white',()=>{
+ const r=evaluate('₹1,500 के अंदर running shoes, size 8, white नहीं');
+ assert.equal(r.state,'ready');assert.equal(r.constraints.budget,1500);assert.equal(r.constraints.size,8);
+ assert.deepEqual(r.constraints.exclude,['white']);assert.ok(r.options.every(x=>x.color!=='white'&&x.price<=1500&&x.size===8));
+});
+test('Devanagari digits and negation work',()=>{
+ const r=evaluate('रनिंग जूते, १५०० रुपये तक, साइज़ ८, सफ़ेद मत');
+ assert.equal(r.state,'ready');assert.deepEqual(r.constraints.exclude,['white']);
+});
+test('spoken amount is normalized, not guessed',()=>{
+ assert.equal(evaluate('running shoes under fifteen hundred, size eight, not white').constraints.budget,1500);
+ assert.equal(evaluate('running shoes under fifteen, size eight').state,'clarify');
+});
+test('budget correction and conflicting sizes are held',()=>{
+ assert.equal(evaluate('running shoes under ₹1500 not ₹15000, size 8').state,'clarify');
+ assert.equal(evaluate('running shoes under ₹1500, size 8 or size 9').state,'clarify');
+});
+test('there is no match rather than silently breaking a constraint',()=>{
+ const r=evaluate('running shoes under ₹700, size 8, no white');
+ assert.equal(r.state,'no_match');assert.deepEqual(r.options,[]);
+});
+test('unsupported currency and purchase requests are held',()=>{
+ assert.equal(evaluate('running shoes under $1000 size 8').state,'clarify');
+ assert.equal(evaluate('buy running shoes now under ₹1500 size 8').state,'clarify');
+});
+test('routine request can return a constrained non-shoe shortlist',()=>{
+ const r=evaluate('headphones under ₹1200, avoid black');
+ assert.equal(r.state,'ready');assert.equal(r.options.length,1);assert.equal(r.options[0].id,'H03');
+});
+
+test('an explicitly preferred missing color is not silently ignored',()=>{
+ assert.equal(evaluate('red running shoes under ₹1500 size 8').state,'no_match');
+});
+test('English negation attaches to the following color, not both',()=>{
+ const r=evaluate('white not black running shoes under ₹1500 size 8');
+ assert.equal(r.state,'ready');assert.equal(r.constraints.preferred,'white');assert.deepEqual(r.constraints.exclude,['black']);
+});
