@@ -37,7 +37,7 @@ const normalize = (input) => Array.from(input.toLowerCase().normalize('NFKC').re
     return (/\p{L}/u.test(before)||/\p{L}/u.test(after)) ? m : numbers.get(m.toLowerCase())??m;
   });
 
-export function evaluate(input){
+export function evaluate(input,{confirmedBudget=null}={}){
   const text=normalize(String(input??'').slice(0,400));
   const questions=[];
   const t=[];
@@ -54,7 +54,8 @@ export function evaluate(input){
   for(const re of [new RegExp(prefix+'('+num+')'+end,'giu'),new RegExp(start+'('+num+')\\s*(?:रुपये|रुपए|rupees?)?\\s*(?:के अंदर|से कम|tak|ke andar|se kam|तक)'+end,'giu')]){
     for(const m of text.matchAll(re)) amounts.add(Number(m[1].replaceAll(',','')));
   }
-  let budget=amounts.size===1?[...amounts][0]:null;
+  const budgetOptions=[...amounts].filter(n=>Number.isInteger(n)&&n>=100&&n<=50000).sort((a,b)=>a-b);
+  let budget=amounts.size>1&&budgetOptions.includes(confirmedBudget)?confirmedBudget:amounts.size===1?[...amounts][0]:null;
   if(!Number.isFinite(budget)||budget<100||budget>50000){budget=null;questions.push(amounts.size>1?'I heard two budgets. Which is the maximum?':'Say one maximum INR budget, for example “under ₹1,500”.');}
   const sizes=new Set(Array.from(text.matchAll(/(?:\bsize|साइज़|साइज)\s*([0-9]{1,2})(?![0-9])/giu),m=>Number(m[1])));
   const size=sizes.size===1?[...sizes][0]:null;
@@ -70,7 +71,8 @@ export function evaluate(input){
   }
   if(preferred.length>1)questions.push('Choose one preferred color, or say which color to exclude.');
   const constraints={kind,budget,size,exclude:excluded,preferred:preferred[0]??null};
-  if(questions.length)return {state:'clarify',constraints,questions,options:[]};
+  const choices = budget===null && amounts.size>1 ? budgetOptions : [];
+  if(questions.length)return {state:'clarify',constraints,questions,options:[],budgetOptions:choices};
   const options=items.filter(x=>x.kind===kind&&x.price<=budget&&(size===null||x.size===size)&&!excluded.includes(x.color)&&(!constraints.preferred||x.color===constraints.preferred)).sort((a,b)=>a.price-b.price);
   return {state:options.length?'ready':'no_match',constraints,questions:[],options};
 }
