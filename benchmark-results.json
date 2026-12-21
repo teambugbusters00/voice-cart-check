@@ -1,0 +1,2710 @@
+{
+  "method": "Synthetic eSpeak NG, 20 prompts × quiet/10 dB added noise. Identical clips, local CPU INT8, supplied language, beam 1 and no explicit decoder cap. End-to-end scores include the cart parser. Timing excludes audio generation and model load. Not a human or Android benchmark.",
+  "summary": [
+    {
+      "model": "Whisper tiny",
+      "condition": "quiet",
+      "clips": 20,
+      "scores": {
+        "budget": {
+          "correct": 1,
+          "total": 19
+        },
+        "size": {
+          "correct": 1,
+          "total": 16
+        },
+        "exclusion": {
+          "correct": 4,
+          "total": 20
+        },
+        "state": {
+          "correct": 2,
+          "total": 20
+        }
+      },
+      "p50Ms": 1497,
+      "p95Ms": 3047
+    },
+    {
+      "model": "Whisper tiny",
+      "condition": "noise",
+      "clips": 20,
+      "scores": {
+        "budget": {
+          "correct": 0,
+          "total": 19
+        },
+        "size": {
+          "correct": 0,
+          "total": 16
+        },
+        "exclusion": {
+          "correct": 1,
+          "total": 20
+        },
+        "state": {
+          "correct": 2,
+          "total": 20
+        }
+      },
+      "p50Ms": 1643,
+      "p95Ms": 5085
+    },
+    {
+      "model": "Whisper base",
+      "condition": "quiet",
+      "clips": 20,
+      "scores": {
+        "budget": {
+          "correct": 9,
+          "total": 19
+        },
+        "size": {
+          "correct": 1,
+          "total": 16
+        },
+        "exclusion": {
+          "correct": 3,
+          "total": 20
+        },
+        "state": {
+          "correct": 4,
+          "total": 20
+        }
+      },
+      "p50Ms": 3850,
+      "p95Ms": 24817
+    },
+    {
+      "model": "Whisper base",
+      "condition": "noise",
+      "clips": 20,
+      "scores": {
+        "budget": {
+          "correct": 1,
+          "total": 19
+        },
+        "size": {
+          "correct": 0,
+          "total": 16
+        },
+        "exclusion": {
+          "correct": 2,
+          "total": 20
+        },
+        "state": {
+          "correct": 2,
+          "total": 20
+        }
+      },
+      "p50Ms": 4981,
+      "p95Ms": 51860
+    }
+  ],
+  "rows": [
+    {
+      "id": "clip-01",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-01-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Raming New Deep and Raksoru B.K.Sai Marks of A.N.K.",
+      "latencyMs": 1993,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-01",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-01-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "nd we are not going to be a good one.",
+      "latencyMs": 1886,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-02",
+      "lang": "hi",
+      "text": "रनिंग जूते दो हज़ार रुपये तक साइज़ नौ काला नहीं",
+      "expected": {
+        "budget": 2000,
+        "size": 9,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-02-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "running to date over tomorrow evening, besides not car la game.",
+      "latencyMs": 1116,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-02",
+      "lang": "hi",
+      "text": "रनिंग जूते दो हज़ार रुपये तक साइज़ नौ काला नहीं",
+      "expected": {
+        "budget": 2000,
+        "size": 9,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-02-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप पुप �",
+      "latencyMs": 9419,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-03",
+      "lang": "hi",
+      "text": "वॉकिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "no_match"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-03-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Mohinju deik de maru yei bak saimat safind lehi.",
+      "latencyMs": 2203,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-03",
+      "lang": "hi",
+      "text": "वॉकिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "no_match"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-03-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "Mapi, nu te ekta maa vroki ekta saima sa te nari.",
+      "latencyMs": 1711,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-04",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ नीला नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "blue"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-04-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Raming New Deepand Raksoru Bhiayaka Sai Mahatli Rani.",
+      "latencyMs": 1618,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-04",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ नीला नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "blue"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-04-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "पुनी पुते तुप्रत सरू केतर, प्साप्नी पुते तुप्रत सरू केतर, प्साप्नी पुते तुप्रत सरू केतर, प्साप्नी पुते तुप्रत सरू केतर, प्साप्नी पुते तुप्र",
+      "latencyMs": 5085,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-05",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ नौ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 9,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-05-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Raming loopy pandra sorlubyate ksai snasa fendlurhi.",
+      "latencyMs": 1991,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-05",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ नौ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 9,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-05-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "nd we are not so angry.",
+      "latencyMs": 1588,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-06",
+      "lang": "hi",
+      "text": "वॉकिंग जूते दो हज़ार रुपये तक साइज़ सात सफ़ेद नहीं",
+      "expected": {
+        "budget": 2000,
+        "size": 7,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-06-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Maching du de no vemar lo bhiay bhak sail saat saf in lhehi.",
+      "latencyMs": 1373,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-06",
+      "lang": "hi",
+      "text": "वॉकिंग जूते दो हज़ार रुपये तक साइज़ सात सफ़ेद नहीं",
+      "expected": {
+        "budget": 2000,
+        "size": 7,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-06-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "Machinju deva maa blogyetall sain sa sae nari",
+      "latencyMs": 1204,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-07",
+      "lang": "hi",
+      "text": "रनिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-07-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "running new big thermal loop yeto ksai max of end learning.",
+      "latencyMs": 1751,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-07",
+      "lang": "hi",
+      "text": "रनिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-07-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "पुनी पुते पुना पुते पुना पुते पुना पुते पुते पुना पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते �",
+      "latencyMs": 3440,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-08",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 15000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-08-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Raming Nude Pandra Mahalokyetak sai maksafeen lirhi.",
+      "latencyMs": 1445,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-08",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 15000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-08-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "पुनी पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पुते पु��े पुते पुते पुते पुते पुते पुते �",
+      "latencyMs": 4066,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-09",
+      "lang": "hi",
+      "text": "हेडफोन पंद्रह सौ रुपये तक काला नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-09-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Kheen Pong Pandra Sauru Yavak Kala Nakhir.",
+      "latencyMs": 1181,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": "black"
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-09",
+      "lang": "hi",
+      "text": "हेडफोन पंद्रह सौ रुपये तक काला नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-09-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "Kampong Pandra, solo kreetu, kala nabi",
+      "latencyMs": 932,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": "black"
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-10",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "white"
+        ],
+        "state": "clarify"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-10-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "running new day Pandra Saru Piyatak Saffain Nakhini.",
+      "latencyMs": 1285,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-10",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "white"
+        ],
+        "state": "clarify"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-10-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "ndwatsolokiyator sae nari",
+      "latencyMs": 929,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-11",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred size eight not white",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-11-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "running 215-100, I may not wait.",
+      "latencyMs": 1256,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-11",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred size eight not white",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-11-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "running Q-1115 with I-8 not white.",
+      "latencyMs": 1263,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [
+          "white"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": true,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-12",
+      "lang": "en",
+      "text": "walking shoes under two thousand size seven not white",
+      "expected": {
+        "budget": 2000,
+        "size": 7,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-12-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Walking to Thunder 2000, size 7 not right.",
+      "latencyMs": 1897,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": 2000,
+        "size": 7,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": true,
+        "size": true,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-12",
+      "lang": "en",
+      "text": "walking shoes under two thousand size seven not white",
+      "expected": {
+        "budget": 2000,
+        "size": 7,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-12-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "walking to Manda 2,7 not life.",
+      "latencyMs": 1533,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-13",
+      "lang": "en",
+      "text": "running shoes under one thousand size eight no white",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-13-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "running 21,000 I made no white.",
+      "latencyMs": 1145,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [
+          "white"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": true,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-13",
+      "lang": "en",
+      "text": "running shoes under one thousand size eight no white",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-13-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "running Q-Mund at £1,5,8,0.",
+      "latencyMs": 1590,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-14",
+      "lang": "en",
+      "text": "running shoes under fifteen thousand size eight avoid white",
+      "expected": {
+        "budget": 15000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-14-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "running 215,000 psi-mater void-wide.",
+      "latencyMs": 1408,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-14",
+      "lang": "en",
+      "text": "running shoes under fifteen thousand size eight avoid white",
+      "expected": {
+        "budget": 15000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-14-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "running 2115,000 psi nater noise-wide.",
+      "latencyMs": 1362,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-15",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred size nine no blue",
+      "expected": {
+        "budget": 1500,
+        "size": 9,
+        "exclude": [
+          "blue"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-15-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "running 215 hundred size I know blue.",
+      "latencyMs": 1497,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": "blue"
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-15",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred size nine no blue",
+      "expected": {
+        "budget": 1500,
+        "size": 9,
+        "exclude": [
+          "blue"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-15-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "running Q-1-15 with time 9-0-0.",
+      "latencyMs": 2572,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-16",
+      "lang": "en",
+      "text": "headphones under one thousand avoid black",
+      "expected": {
+        "budget": 1000,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "no_match"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-16-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Head phone number 11000 avoid black.",
+      "latencyMs": 7475,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": true,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-16",
+      "lang": "en",
+      "text": "headphones under one thousand avoid black",
+      "expected": {
+        "budget": 1000,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "no_match"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-16-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "and kept a Monday, one pound in the oil rack.",
+      "latencyMs": 4361,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-17",
+      "lang": "en",
+      "text": "headphones under fifteen hundred no black",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-17-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Headphone 15, 100 no black.",
+      "latencyMs": 3047,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": true,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-17",
+      "lang": "en",
+      "text": "headphones under fifteen hundred no black",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-17-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "at home under 1500W.",
+      "latencyMs": 2570,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-18",
+      "lang": "en",
+      "text": "walking shoes under fifteen hundred size eight without white",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-18-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "Walking truth under 15 hundred I made without white.",
+      "latencyMs": 1901,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [
+          "white"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": true,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-18",
+      "lang": "en",
+      "text": "walking shoes under fifteen hundred size eight without white",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-18-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "Walking through under 15 hours I made without wife.",
+      "latencyMs": 2108,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-19",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred or under fifteen thousand size eight no white",
+      "expected": {
+        "budget": null,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "clarify"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-19-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "running 215,000, or under 15,000, I may know why.",
+      "latencyMs": 1611,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": 15000,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": null,
+        "size": false,
+        "exclusion": false,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-19",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred or under fifteen thousand size eight no white",
+      "expected": {
+        "budget": null,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "clarify"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-19-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "running shoe under 151 with 4 under 15,000 psi mate no wife.",
+      "latencyMs": 1572,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": null,
+        "size": false,
+        "exclusion": false,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-20",
+      "lang": "en",
+      "text": "running shoes below fifteen hundred size eight avoid black",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-20-quiet.wav",
+      "model": "Whisper tiny",
+      "transcript": "running shoes below 15 hundred psi later, Lloyd Black.",
+      "latencyMs": 1162,
+      "observed": {
+        "state": "clarify",
+        "kind": "running shoes",
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": "black"
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-20",
+      "lang": "en",
+      "text": "running shoes below fifteen hundred size eight avoid black",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-20-noise.wav",
+      "model": "Whisper tiny",
+      "transcript": "running Q below 153m oil.",
+      "latencyMs": 1643,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-01",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-01-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Rani Ghoopi Pandra Saru Peebak Sai Maxa Feebak",
+      "latencyMs": 3850,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-01",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-01-noise.wav",
+      "model": "Whisper base",
+      "transcript": "बादाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभाभा�",
+      "latencyMs": 10018,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-02",
+      "lang": "hi",
+      "text": "रनिंग जूते दो हज़ार रुपये तक साइज़ नौ काला नहीं",
+      "expected": {
+        "budget": 2000,
+        "size": 9,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-02-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Rani Gzote Dhova Marru Pepe, Saiz No Kala Naki",
+      "latencyMs": 5108,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": true,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-02",
+      "lang": "hi",
+      "text": "रनिंग जूते दो हज़ार रुपये तक साइज़ नौ काला नहीं",
+      "expected": {
+        "budget": 2000,
+        "size": 9,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-02-noise.wav",
+      "model": "Whisper base",
+      "transcript": "وانیگ دو تے ہو کر مال دوگیے ذت سائد not a la na hi",
+      "latencyMs": 5710,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-03",
+      "lang": "hi",
+      "text": "वॉकिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "no_match"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-03-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Mahkeegu deeg sa malruyepak saimat safendur",
+      "latencyMs": 4189,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-03",
+      "lang": "hi",
+      "text": "वॉकिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "no_match"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-03-noise.wav",
+      "model": "Whisper base",
+      "transcript": "۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔",
+      "latencyMs": 8311,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-04",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ नीला नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "blue"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-04-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Rani Ghoopi Pandra Saru Peebak Sai Mahatni Anaki",
+      "latencyMs": 3353,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-04",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ नीला नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "blue"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-04-noise.wav",
+      "model": "Whisper base",
+      "transcript": "وانیگ جو تے پندرس آلوکی تک سائمک نی آنے کی",
+      "latencyMs": 4981,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-05",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ नौ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 9,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-05-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Rani Gzote Pandra Saru Pee Pek Saiz Nosaf Eiznaki",
+      "latencyMs": 6683,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-05",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ नौ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": 9,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-05-noise.wav",
+      "model": "Whisper base",
+      "transcript": "وانی بلو تیفندو اخسالو بھیتا اخسائد ناس افینا حی",
+      "latencyMs": 10681,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-06",
+      "lang": "hi",
+      "text": "वॉकिंग जूते दो हज़ार रुपये तक साइज़ सात सफ़ेद नहीं",
+      "expected": {
+        "budget": 2000,
+        "size": 7,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-06-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "mokking du de dota malrupe daka saiz saf ena",
+      "latencyMs": 14903,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-06",
+      "lang": "hi",
+      "text": "वॉकिंग जूते दो हज़ार रुपये तक साइज़ सात सफ़ेद नहीं",
+      "expected": {
+        "budget": 2000,
+        "size": 7,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-06-noise.wav",
+      "model": "Whisper base",
+      "transcript": "مقيم جو تے لو تمار بلو تیے تدسائم سا تین نقيم",
+      "latencyMs": 25065,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-07",
+      "lang": "hi",
+      "text": "रनिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-07-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Rani Gyu Te Ek Tham Arru Pey Baksai Maksa Fain Ne",
+      "latencyMs": 24817,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-07",
+      "lang": "hi",
+      "text": "रनिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-07-noise.wav",
+      "model": "Whisper base",
+      "transcript": "बाद्वादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादादा�",
+      "latencyMs": 221004,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-08",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 15000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-08-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Rani Gyu Te Pandra Tha Madhru Pyaay Tha Sai Mat Sath Indra",
+      "latencyMs": 38446,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-08",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+      "expected": {
+        "budget": 15000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-08-noise.wav",
+      "model": "Whisper base",
+      "transcript": "बाभुदे बाभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ताभुदे ता",
+      "latencyMs": 51860,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-09",
+      "lang": "hi",
+      "text": "हेडफोन पंद्रह सौ रुपये तक काला नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-09-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "in Pondra Sauru, in the Kalanaki",
+      "latencyMs": 3658,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-09",
+      "lang": "hi",
+      "text": "हेडफोन पंद्रह सौ रुपये तक काला नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-09-noise.wav",
+      "model": "Whisper base",
+      "transcript": "अपें पुं पंदूलूप वे तो वाला नपी",
+      "latencyMs": 8007,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-10",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "white"
+        ],
+        "state": "clarify"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-10-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Rani Gyu Te Pandra Saru Pepe Saffedna Ki",
+      "latencyMs": 7552,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-10",
+      "lang": "hi",
+      "text": "रनिंग जूते पंद्रह सौ रुपये तक सफ़ेद नहीं",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "white"
+        ],
+        "state": "clarify"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-10-noise.wav",
+      "model": "Whisper base",
+      "transcript": "وانیگ دو تی فندرس آلوگی دو تسا اینای",
+      "latencyMs": 7599,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-11",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred size eight not white",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-11-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "running shoe under 1500, I hate not white.",
+      "latencyMs": 5317,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "white"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": true,
+        "size": false,
+        "exclusion": true,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-11",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred size eight not white",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-11-noise.wav",
+      "model": "Whisper base",
+      "transcript": "running shoe under 1500s, I may not ride.",
+      "latencyMs": 3913,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-12",
+      "lang": "en",
+      "text": "walking shoes under two thousand size seven not white",
+      "expected": {
+        "budget": 2000,
+        "size": 7,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-12-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Walking shoes under 2000 size 7 not wide.",
+      "latencyMs": 3240,
+      "observed": {
+        "state": "ready",
+        "kind": "walking shoes",
+        "budget": 2000,
+        "size": 7,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": true,
+        "size": true,
+        "exclusion": false,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-12",
+      "lang": "en",
+      "text": "walking shoes under two thousand size seven not white",
+      "expected": {
+        "budget": 2000,
+        "size": 7,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-12-noise.wav",
+      "model": "Whisper base",
+      "transcript": "walking to number 2,007 not wide.",
+      "latencyMs": 4211,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-13",
+      "lang": "en",
+      "text": "running shoes under one thousand size eight no white",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-13-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "running shoes under 1000, I made no right.",
+      "latencyMs": 4520,
+      "observed": {
+        "state": "clarify",
+        "kind": "running shoes",
+        "budget": 1000,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": true,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-13",
+      "lang": "en",
+      "text": "running shoes under one thousand size eight no white",
+      "expected": {
+        "budget": 1000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-13-noise.wav",
+      "model": "Whisper base",
+      "transcript": "running to them at 1,000, I made no way.",
+      "latencyMs": 4326,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-14",
+      "lang": "en",
+      "text": "running shoes under fifteen thousand size eight avoid white",
+      "expected": {
+        "budget": 15000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-14-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "running shoes under 15,000 i8 anoid white",
+      "latencyMs": 3988,
+      "observed": {
+        "state": "clarify",
+        "kind": "running shoes",
+        "budget": 15000,
+        "size": null,
+        "exclude": [],
+        "preferred": "white"
+      },
+      "checks": {
+        "budget": true,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-14",
+      "lang": "en",
+      "text": "running shoes under fifteen thousand size eight avoid white",
+      "expected": {
+        "budget": 15000,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-14-noise.wav",
+      "model": "Whisper base",
+      "transcript": "running human the 15,000-cyme 8-moiv wife.",
+      "latencyMs": 3164,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-15",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred size nine no blue",
+      "expected": {
+        "budget": 1500,
+        "size": 9,
+        "exclude": [
+          "blue"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-15-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "running shoe under 1500 size I know blue",
+      "latencyMs": 1977,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": 1500,
+        "size": null,
+        "exclude": [],
+        "preferred": "blue"
+      },
+      "checks": {
+        "budget": true,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-15",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred size nine no blue",
+      "expected": {
+        "budget": 1500,
+        "size": 9,
+        "exclude": [
+          "blue"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-15-noise.wav",
+      "model": "Whisper base",
+      "transcript": "running to under 1500s, I'm no blue.",
+      "latencyMs": 3467,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [
+          "blue"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": true,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-16",
+      "lang": "en",
+      "text": "headphones under one thousand avoid black",
+      "expected": {
+        "budget": 1000,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "no_match"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-16-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "headphones under 1000 and void black.",
+      "latencyMs": 2943,
+      "observed": {
+        "state": "ready",
+        "kind": "headphones",
+        "budget": 1000,
+        "size": null,
+        "exclude": [],
+        "preferred": "black"
+      },
+      "checks": {
+        "budget": true,
+        "size": null,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-16",
+      "lang": "en",
+      "text": "headphones under one thousand avoid black",
+      "expected": {
+        "budget": 1000,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "no_match"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-16-noise.wav",
+      "model": "Whisper base",
+      "transcript": "10-0-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+      "latencyMs": 10080,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-17",
+      "lang": "en",
+      "text": "headphones under fifteen hundred no black",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-17-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Headphones under 1500 oh black.",
+      "latencyMs": 2401,
+      "observed": {
+        "state": "ready",
+        "kind": "headphones",
+        "budget": 1500,
+        "size": null,
+        "exclude": [],
+        "preferred": "black"
+      },
+      "checks": {
+        "budget": true,
+        "size": null,
+        "exclusion": false,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-17",
+      "lang": "en",
+      "text": "headphones under fifteen hundred no black",
+      "expected": {
+        "budget": 1500,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-17-noise.wav",
+      "model": "Whisper base",
+      "transcript": "and go none of 15 hundred no black",
+      "latencyMs": 1614,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [
+          "black"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": null,
+        "exclusion": true,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-18",
+      "lang": "en",
+      "text": "walking shoes under fifteen hundred size eight without white",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-18-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "Walking shoe under 1500, I made without light.",
+      "latencyMs": 1417,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": 1500,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": true,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-18",
+      "lang": "en",
+      "text": "walking shoes under fifteen hundred size eight without white",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-18-noise.wav",
+      "model": "Whisper base",
+      "transcript": "walking shoe under 1500s I made without life",
+      "latencyMs": 1701,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": null,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": false,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-19",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred or under fifteen thousand size eight no white",
+      "expected": {
+        "budget": null,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "clarify"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-19-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "running shoes under 1500 or under 15000 I hate no white",
+      "latencyMs": 2419,
+      "observed": {
+        "state": "clarify",
+        "kind": "running shoes",
+        "budget": null,
+        "size": null,
+        "exclude": [
+          "white"
+        ],
+        "preferred": null
+      },
+      "checks": {
+        "budget": null,
+        "size": false,
+        "exclusion": true,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-19",
+      "lang": "en",
+      "text": "running shoes under fifteen hundred or under fifteen thousand size eight no white",
+      "expected": {
+        "budget": null,
+        "size": 8,
+        "exclude": [
+          "white"
+        ],
+        "state": "clarify"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-19-noise.wav",
+      "model": "Whisper base",
+      "transcript": "running to under 15000, for under 15000, I made no wife.",
+      "latencyMs": 3893,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": 15000,
+        "size": null,
+        "exclude": [],
+        "preferred": null
+      },
+      "checks": {
+        "budget": null,
+        "size": false,
+        "exclusion": false,
+        "state": true
+      }
+    },
+    {
+      "id": "clip-20",
+      "lang": "en",
+      "text": "running shoes below fifteen hundred size eight avoid black",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "quiet",
+      "path": "benchmark-audio/clip-20-quiet.wav",
+      "model": "Whisper base",
+      "transcript": "running shoes below 1500, I made a void black.",
+      "latencyMs": 3138,
+      "observed": {
+        "state": "clarify",
+        "kind": "running shoes",
+        "budget": 1500,
+        "size": null,
+        "exclude": [],
+        "preferred": "black"
+      },
+      "checks": {
+        "budget": true,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    },
+    {
+      "id": "clip-20",
+      "lang": "en",
+      "text": "running shoes below fifteen hundred size eight avoid black",
+      "expected": {
+        "budget": 1500,
+        "size": 8,
+        "exclude": [
+          "black"
+        ],
+        "state": "ready"
+      },
+      "condition": "noise",
+      "path": "benchmark-audio/clip-20-noise.wav",
+      "model": "Whisper base",
+      "transcript": "running tube below 1500 psi made a noise black.",
+      "latencyMs": 2822,
+      "observed": {
+        "state": "clarify",
+        "kind": null,
+        "budget": 1500,
+        "size": null,
+        "exclude": [],
+        "preferred": "black"
+      },
+      "checks": {
+        "budget": true,
+        "size": false,
+        "exclusion": false,
+        "state": false
+      }
+    }
+  ],
+  "oracle": {
+    "budget": [
+      19,
+      19
+    ],
+    "size": [
+      16,
+      16
+    ],
+    "exclusion": [
+      20,
+      20
+    ],
+    "state": [
+      19,
+      20
+    ]
+  },
+  "notes": [
+    "Latencies are observed CPU wall time on a shared machine; concurrent work was not isolated. Treat speed as indicative only.",
+    "The input audio was generated by eSpeak NG and does not represent human Hinglish audio.",
+    "These scores combine recognition and parsing. The reference-text control checks the parser independently."
+  ]
+}
