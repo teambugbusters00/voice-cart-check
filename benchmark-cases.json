@@ -1,0 +1,262 @@
+[
+  {
+    "id": "clip-01",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-02",
+    "lang": "hi",
+    "text": "रनिंग जूते दो हज़ार रुपये तक साइज़ नौ काला नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 9,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-03",
+    "lang": "hi",
+    "text": "वॉकिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "no_match"
+    }
+  },
+  {
+    "id": "clip-04",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ नीला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-05",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ नौ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-06",
+    "lang": "hi",
+    "text": "वॉकिंग जूते दो हज़ार रुपये तक साइज़ सात सफ़ेद नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-07",
+    "lang": "hi",
+    "text": "रनिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-08",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-09",
+    "lang": "hi",
+    "text": "हेडफोन पंद्रह सौ रुपये तक काला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-10",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    }
+  },
+  {
+    "id": "clip-11",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size eight not white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-12",
+    "lang": "en",
+    "text": "walking shoes under two thousand size seven not white",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-13",
+    "lang": "en",
+    "text": "running shoes under one thousand size eight no white",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-14",
+    "lang": "en",
+    "text": "running shoes under fifteen thousand size eight avoid white",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-15",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size nine no blue",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-16",
+    "lang": "en",
+    "text": "headphones under one thousand avoid black",
+    "expected": {
+      "budget": 1000,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "no_match"
+    }
+  },
+  {
+    "id": "clip-17",
+    "lang": "en",
+    "text": "headphones under fifteen hundred no black",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-18",
+    "lang": "en",
+    "text": "walking shoes under fifteen hundred size eight without white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    }
+  },
+  {
+    "id": "clip-19",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred or under fifteen thousand size eight no white",
+    "expected": {
+      "budget": null,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    }
+  },
+  {
+    "id": "clip-20",
+    "lang": "en",
+    "text": "running shoes below fifteen hundred size eight avoid black",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    }
+  }
+]
