@@ -10,7 +10,7 @@ function clear(status='Request changed. Check it again.'){
  by('choices').replaceChildren();
  by('cart').replaceChildren();by('cart').hidden=true;
 }
-function paint(result){
+function paint(result,source){
  clear();
  const c=result.constraints;
  const terms=[['Product',c.kind],['Max budget',c.budget!=null?cash.format(c.budget):null],['Size',c.size],['Exclude',c.exclude.join(', ')],['Prefer',c.preferred]];
@@ -19,10 +19,20 @@ function paint(result){
  if(result.state==='clarify'){
    output.textContent='Held for clarification. No cart was created.';
    by('questions').replaceChildren(...result.questions.map(item=>node('li',item)));
-   by('questions').hidden=false;return;
+   by('questions').hidden=false;
+   for(const value of result.budgetOptions??[]){
+     const button=node('button','Use '+cash.format(value)+' maximum');
+     button.type='button';
+     button.addEventListener('click',()=>{
+       if(transcript.value!==source)return;
+       paint(evaluate(source,{confirmedBudget:value}),source);
+     });
+     by('choices').append(button);
+   }
+   return;
  }
  if(result.state==='no_match'){output.textContent='No catalog item meets every constraint. Nothing was added.';return;}
- output.textContent=result.options.length+' matching demo items. Choose one to stage it.';
+ output.textContent=result.options.length+' matching demo items. Verify budget, size and exclusions, then choose one.';
  for(const item of result.options){
    const button=node('button','');button.type='button';button.className='choice';
    button.append(node('span',item.name+' · '+item.color+(item.size?' · size '+item.size:'')),node('strong',cash.format(item.price)));
@@ -33,7 +43,7 @@ function paint(result){
    by('choices').append(button);
  }
 }
-by('query').addEventListener('submit',event=>{event.preventDefault();paint(evaluate(transcript.value));});
+by('query').addEventListener('submit',event=>{event.preventDefault();paint(evaluate(transcript.value),transcript.value);});
 transcript.addEventListener('input',()=>clear());
 by('samples').addEventListener('click',event=>{
  const button=event.target.closest('button[data-example]');
