@@ -48,3 +48,23 @@ test('clarification only accepts a budget actually heard and cannot bypass other
  assert.equal(confirmed.state,'ready');assert.ok(confirmed.options.every(x=>x.price<=1500&&x.color!=='white'));
  assert.equal(evaluate('running shoes under ₹1500 or under ₹15000',{confirmedBudget:1500}).state,'clarify');
 });
+
+const {speechBudgetDecision,spokenBudget}=await import('./engine.mjs');
+test('spoken amount must be a single exact amount, not yes or a shopping command',()=>{
+ assert.equal(spokenBudget('पंद्रह सौ रुपये'),1500);
+ assert.equal(spokenBudget('₹15,000'),15000);
+ for(const x of ['yes','1500 or 15000','buy for 1500','1500.50']) assert.equal(spokenBudget(x),null);
+});
+test('one plausible transcribed amount is not enough to show a voice cart',()=>{
+ const request='running shoes under ₹1500 size 8';
+ assert.deepEqual(speechBudgetDecision(request).budgetOptions,[1500]);
+ assert.equal(speechBudgetDecision(request,[],15000).state,'clarify');
+ assert.equal(speechBudgetDecision(request,[],1500).state,'ready');
+});
+test('disagreement between speech alternatives blocks even an attempted confirmation',()=>{
+ const request='running shoes under ₹1500 size 8';
+ const review=speechBudgetDecision(request,['running shoes under ₹15000 size 8'],1500);
+ assert.equal(review.state,'clarify');
+ assert.equal(review.options.length,0);
+ assert.equal(review.budgetOptions.length,0);
+});

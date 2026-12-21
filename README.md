@@ -6,7 +6,7 @@ A standalone shopping-voice demo, separate from Ari. It parses an editable Hindi
 
 Run `python3 -m http.server 8000` in this folder and open [http://localhost:8000](http://localhost:8000). Try `₹1,500 के अंदर running shoes, size 8, white नहीं` and then compare it with `running shoes under ₹1500 not ₹15000, size 8`. The second request asks which detected budget to use. Choosing one rechecks all the other constraints before showing a shortlist.
 
-The **Use microphone** option uses your browser's speech recognition where supported. Browser vendors may process the audio remotely. The app does not store audio or perform ASR on its own. The transcript is always editable, and microphone support is not required for the demo. If the browser cannot access its speech service, paste a transcript instead.
+The **Use microphone** option uses your browser's speech recognition where supported. Browser vendors may process the audio remotely. The app does not store audio or perform ASR on its own. Voice-transcribed budgets must be confirmed separately, even when only one amount was heard. If recognition alternatives disagree about the budget, correct the transcript before checking again. Say exactly the displayed amount or use its button; a bare “yes” does not unlock results. The transcript is always editable, and microphone support is not required for the demo. If the browser cannot access its speech service, paste a transcript instead.
 
 Run `node --test engine.test.mjs` for constraint extraction, mixed-language examples, conflicting input, and no-match behavior.
 

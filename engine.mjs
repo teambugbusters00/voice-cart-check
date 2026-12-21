@@ -76,3 +76,32 @@ export function evaluate(input,{confirmedBudget=null}={}){
   const options=items.filter(x=>x.kind===kind&&x.price<=budget&&(size===null||x.size===size)&&!excluded.includes(x.color)&&(!constraints.preferred||x.color===constraints.preferred)).sort((a,b)=>a.price-b.price);
   return {state:options.length?'ready':'no_match',constraints,questions:[],options};
 }
+
+// Confirmation accepts an amount, not an affirmation or a second shopping command.
+export function spokenBudget(input) {
+ const text=normalize(String(input??'').slice(0,80)).trim().replace(/[.!?।]+$/u,'').trim();
+ const match=text.match(/^(?:(?:₹|rs\.?|inr)\s*)?([0-9]+(?:,[0-9]{2,3})*)(?:\s*(?:rupees?|रुप[एये]+))?$/iu);
+ if(!match)return null;
+ const amount=Number(match[1].replaceAll(',',''));
+ return Number.isInteger(amount)&&amount>=100&&amount<=50000?amount:null;
+}
+
+export function speechBudgetDecision(primary, alternatives=[], confirmedBudget=null) {
+ const main=evaluate(primary,{confirmedBudget});
+ const options=main.constraints.budget!==null?[main.constraints.budget]:(main.budgetOptions??[]);
+ const otherAmounts=alternatives.flatMap(alt=>{
+  const parsed=evaluate(alt);
+  return parsed.constraints.budget!==null?[parsed.constraints.budget]:(parsed.budgetOptions??[]);
+ });
+ const primaryBefore=evaluate(primary);
+ const primaryOptions=primaryBefore.constraints.budget!==null?[primaryBefore.constraints.budget]:(primaryBefore.budgetOptions??[]);
+ const disagreement=otherAmounts.some(amount=>!primaryOptions.includes(amount));
+ const needsConfirmation=options.length>0&&confirmedBudget!==main.constraints.budget;
+ if(disagreement||needsConfirmation){
+  return {...main,state:'clarify',options:[],questions:[disagreement
+   ? 'Speech alternatives disagree on the budget. Correct the transcript and check again.'
+   : 'Confirm the exact maximum budget before seeing any matches.',...main.questions],
+   budgetOptions:disagreement?[]:options};
+ }
+ return main;
+}
