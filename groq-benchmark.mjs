@@ -1,12 +1,13 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {evaluate} from './engine.mjs';
+import {writeReal} from './groq-real-benchmark.mjs';
 
 export const MODELS=['whisper-large-v3','whisper-large-v3-turbo'];
 const endpoint='https://api.groq.com/openai/v1/audio/transcriptions';
 export async function transcribe(clip,model,key,request=fetch){
  const form=new FormData();
- form.append('file',new Blob([Buffer.from(clip.audio,'base64')],{type:'audio/mpeg'}),'synthetic.mp3');
+ form.append('file',new Blob([Buffer.from(clip.audio,'base64')],{type:clip.mime??'audio/mpeg'}),'sample.'+(clip.ext??'mp3'));
  form.append('model',model);
  form.append('language',clip.lang);
  form.append('temperature','0');
@@ -57,4 +58,5 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
  const report=await compare(clips,process.env.GROQ_API_KEY);
  await writeFile('groq-report.json',JSON.stringify(report,null,2)+'\n');
  console.log('Groq benchmark report: '+report.status);
+ await writeReal(process.env.GROQ_API_KEY,MODELS,transcribe);
 }
