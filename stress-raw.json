@@ -1,0 +1,1522 @@
+[
+  {
+    "id": "clip-01",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-01-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Rani Gnoghepandra Saru Glebak sai mad safeen ner",
+    "meanLogProb": -1.5361012003638528,
+    "latencyMs": 1991
+  },
+  {
+    "id": "clip-01",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-01-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "So niggute fungla solokleto, saima, sae naehi",
+    "meanLogProb": -1.4489896514198997,
+    "latencyMs": 2049
+  },
+  {
+    "id": "clip-02",
+    "lang": "hi",
+    "text": "रनिंग जूते दो हज़ार रुपये तक साइज़ नौ काला नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 9,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-02-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Renig No Gay Dove and Aro Gay Dove, Sai's Naka La Nehi",
+    "meanLogProb": -1.6513796990567988,
+    "latencyMs": 1133
+  },
+  {
+    "id": "clip-02",
+    "lang": "hi",
+    "text": "रनिंग जूते दो हज़ार रुपये तक साइज़ नौ काला नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 9,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-02-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "पुनी पुनी पुनी प",
+    "meanLogProb": -0.5852463760159232,
+    "latencyMs": 1228
+  },
+  {
+    "id": "clip-03",
+    "lang": "hi",
+    "text": "वॉकिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "no_match"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-03-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Mohin Gluge Ekramar Lok Yebak Sai Maksa Feindravi",
+    "meanLogProb": -1.5844854549928145,
+    "latencyMs": 1721
+  },
+  {
+    "id": "clip-03",
+    "lang": "hi",
+    "text": "वॉकिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "no_match"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-03-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "Mahi Klu Teykar Mahro Ketot Sai Mahso Kailarī",
+    "meanLogProb": -1.6512232368642634,
+    "latencyMs": 2572
+  },
+  {
+    "id": "clip-04",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ नीला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-04-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Rani Gnugi Pandra Saroghli Bakshai Mahati Rani.",
+    "meanLogProb": -1.2818841609087857,
+    "latencyMs": 2533
+  },
+  {
+    "id": "clip-04",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ नीला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-04-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "..no te bhanra soloklipa chai ma nihar nerdi.",
+    "meanLogProb": -1.499813123182817,
+    "latencyMs": 2088
+  },
+  {
+    "id": "clip-05",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ नौ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-05-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Rani Glu Deepand Ratsauru Kalebak Sai is not so famous.",
+    "meanLogProb": -1.4865251020951704,
+    "latencyMs": 1624
+  },
+  {
+    "id": "clip-05",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ नौ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-05-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "पुनी पुते तंग्रा",
+    "meanLogProb": -1.0695675828240134,
+    "latencyMs": 1849
+  },
+  {
+    "id": "clip-06",
+    "lang": "hi",
+    "text": "वॉकिंग जूते दो हज़ार रुपये तक साइज़ सात सफ़ेद नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-06-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Maching du de novema rog lehberg sainsat safeindrahi",
+    "meanLogProb": -1.5524297085675327,
+    "latencyMs": 2280
+  },
+  {
+    "id": "clip-06",
+    "lang": "hi",
+    "text": "वॉकिंग जूते दो हज़ार रुपये तक साइज़ सात सफ़ेद नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-06-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "Machi, lode, lopenar, lode, saith saith saith,",
+    "meanLogProb": -1.126500817862424,
+    "latencyMs": 2214
+  },
+  {
+    "id": "clip-07",
+    "lang": "hi",
+    "text": "रनिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-07-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Renig Nudeek, Lamar Lok Yadak, Saimak, Saifind",
+    "meanLogProb": -1.3448706052520059,
+    "latencyMs": 1520
+  },
+  {
+    "id": "clip-07",
+    "lang": "hi",
+    "text": "रनिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-07-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "ndo de kama do kaita saima sake nari",
+    "meanLogProb": -1.5008889499463534,
+    "latencyMs": 1814
+  },
+  {
+    "id": "clip-08",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-08-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Rani Gnodey Pandrappamaro Yadak Sai Maksa Fiend",
+    "meanLogProb": -1.4616960883140564,
+    "latencyMs": 1427
+  },
+  {
+    "id": "clip-08",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-08-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "पुनी पुनी पुनी प",
+    "meanLogProb": -0.6180567822673104,
+    "latencyMs": 2359
+  },
+  {
+    "id": "clip-09",
+    "lang": "hi",
+    "text": "हेडफोन पंद्रह सौ रुपये तक काला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-09-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "KING POMPAN RAD SOROEL DAD KALA NERP",
+    "meanLogProb": -1.4775225520133972,
+    "latencyMs": 1290
+  },
+  {
+    "id": "clip-09",
+    "lang": "hi",
+    "text": "हेडफोन पंद्रह सौ रुपये तक काला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-09-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "Kampon fun web solok ledo, kala nabi",
+    "meanLogProb": -1.303812812356388,
+    "latencyMs": 1526
+  },
+  {
+    "id": "clip-10",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-10-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Ranig nuke pandra sarokli baksa fein nae.",
+    "meanLogProb": -1.5794340252876282,
+    "latencyMs": 1602
+  },
+  {
+    "id": "clip-10",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-10-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "पुनी पुते तुत सर�",
+    "meanLogProb": -0.986661510034041,
+    "latencyMs": 2057
+  },
+  {
+    "id": "clip-11",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size eight not white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-11-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "running 215-100 simultaneously.",
+    "meanLogProb": -1.0682616233825684,
+    "latencyMs": 1478
+  },
+  {
+    "id": "clip-11",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size eight not white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-11-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "running 215 fun with I8 not wife.",
+    "meanLogProb": -1.0886450914236216,
+    "latencyMs": 1089
+  },
+  {
+    "id": "clip-12",
+    "lang": "en",
+    "text": "walking shoes under two thousand size seven not white",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-12-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Walking to Monday, 2,000 size 7 not wide.",
+    "meanLogProb": -1.095506493250529,
+    "latencyMs": 959
+  },
+  {
+    "id": "clip-12",
+    "lang": "en",
+    "text": "walking shoes under two thousand size seven not white",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-12-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "What can two number two pound and time ten or not life?",
+    "meanLogProb": -0.8686241693794727,
+    "latencyMs": 2233
+  },
+  {
+    "id": "clip-13",
+    "lang": "en",
+    "text": "running shoes under one thousand size eight no white",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-13-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "running 21,000 pounds on Sunday to no wait.",
+    "meanLogProb": -1.0339324048587255,
+    "latencyMs": 1935
+  },
+  {
+    "id": "clip-13",
+    "lang": "en",
+    "text": "running shoes under one thousand size eight no white",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-13-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "running two number one pound and tie make no wife.",
+    "meanLogProb": -1.130775008882795,
+    "latencyMs": 2144
+  },
+  {
+    "id": "clip-14",
+    "lang": "en",
+    "text": "running shoes under fifteen thousand size eight avoid white",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-14-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "running 215,000 psi later.",
+    "meanLogProb": -0.9532679211009633,
+    "latencyMs": 1020
+  },
+  {
+    "id": "clip-14",
+    "lang": "en",
+    "text": "running shoes under fifteen thousand size eight avoid white",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-14-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "running 2115,000 psi nater oil wife.",
+    "meanLogProb": -1.1555537155696325,
+    "latencyMs": 1015
+  },
+  {
+    "id": "clip-15",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size nine no blue",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-15-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "running 215 hundred side-side-node-ru.",
+    "meanLogProb": -1.0921766236424446,
+    "latencyMs": 1428
+  },
+  {
+    "id": "clip-15",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size nine no blue",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-15-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "running to under 15 fun with time I know who.",
+    "meanLogProb": -0.8041492189679827,
+    "latencyMs": 2277
+  },
+  {
+    "id": "clip-16",
+    "lang": "en",
+    "text": "headphones under one thousand avoid black",
+    "expected": {
+      "budget": 1000,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "no_match"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-16-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Headphone under £1,000 of oil black.",
+    "meanLogProb": -0.8099802647318158,
+    "latencyMs": 1267
+  },
+  {
+    "id": "clip-16",
+    "lang": "en",
+    "text": "headphones under one thousand avoid black",
+    "expected": {
+      "budget": 1000,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "no_match"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-16-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "and get those under £1,000 of oil.",
+    "meanLogProb": -1.0861423867089408,
+    "latencyMs": 1171
+  },
+  {
+    "id": "clip-17",
+    "lang": "en",
+    "text": "headphones under fifteen hundred no black",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-17-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Headphone 115, hung with no black.",
+    "meanLogProb": -0.8928410162528356,
+    "latencyMs": 1767
+  },
+  {
+    "id": "clip-17",
+    "lang": "en",
+    "text": "headphones under fifteen hundred no black",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-17-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "F-1115 with no W.",
+    "meanLogProb": -1.2367119572379373,
+    "latencyMs": 1247
+  },
+  {
+    "id": "clip-18",
+    "lang": "en",
+    "text": "walking shoes under fifteen hundred size eight without white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-18-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "Walking to 1500, I made without white.",
+    "meanLogProb": -0.9268117684584397,
+    "latencyMs": 1730
+  },
+  {
+    "id": "clip-18",
+    "lang": "en",
+    "text": "walking shoes under fifteen hundred size eight without white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-18-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "walking to 115, with high-natal outwighs.",
+    "meanLogProb": -1.3612578436732292,
+    "latencyMs": 1530
+  },
+  {
+    "id": "clip-19",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred or under fifteen thousand size eight no white",
+    "expected": {
+      "budget": null,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-19-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "running 215-100, 215-100, 215-100, I made no white",
+    "meanLogProb": -0.772328561002558,
+    "latencyMs": 1386
+  },
+  {
+    "id": "clip-19",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred or under fifteen thousand size eight no white",
+    "expected": {
+      "budget": null,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-19-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "running Q under 151 with full under 15,000 psi NATO wife.",
+    "meanLogProb": -1.2340084976620145,
+    "latencyMs": 2693
+  },
+  {
+    "id": "clip-20",
+    "lang": "en",
+    "text": "running shoes below fifteen hundred size eight avoid black",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-20-faster.wav",
+    "model": "Whisper tiny",
+    "transcript": "running shoes below 1500 psi later.",
+    "meanLogProb": -1.0300799933346836,
+    "latencyMs": 1212
+  },
+  {
+    "id": "clip-20",
+    "lang": "en",
+    "text": "running shoes below fifteen hundred size eight avoid black",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-20-faster-noise.wav",
+    "model": "Whisper tiny",
+    "transcript": "running Q below 15 fun with Tai Neta Void Black.",
+    "meanLogProb": -1.0346872732043266,
+    "latencyMs": 2706
+  },
+  {
+    "id": "clip-01",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-01-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Rani, Dhu, De, Pandra, Saurok, De, Sai, Sai",
+    "meanLogProb": -0.9905472343618219,
+    "latencyMs": 3703
+  },
+  {
+    "id": "clip-01",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-01-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "अपाभाभाभाभाभा",
+    "meanLogProb": -0.8238856413147666,
+    "latencyMs": 4503
+  },
+  {
+    "id": "clip-02",
+    "lang": "hi",
+    "text": "रनिंग जूते दो हज़ार रुपये तक साइज़ नौ काला नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 9,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-02-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Rani, do they vote an arrow play the size not a la key.",
+    "meanLogProb": -1.1723044546026933,
+    "latencyMs": 3605
+  },
+  {
+    "id": "clip-02",
+    "lang": "hi",
+    "text": "रनिंग जूते दो हज़ार रुपये तक साइज़ नौ काला नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 9,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-02-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "وانیگ دو تے بوط مادرکی تدسائ",
+    "meanLogProb": -1.1536271517926997,
+    "latencyMs": 5486
+  },
+  {
+    "id": "clip-03",
+    "lang": "hi",
+    "text": "वॉकिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "no_match"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-03-faster.wav",
+    "model": "Whisper base",
+    "transcript": "مقیگ دو بے گھا مارو بے گھا ک",
+    "meanLogProb": -1.0343006632544778,
+    "latencyMs": 3835
+  },
+  {
+    "id": "clip-03",
+    "lang": "hi",
+    "text": "वॉकिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "no_match"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-03-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔",
+    "meanLogProb": -0.38841207325458527,
+    "latencyMs": 3059
+  },
+  {
+    "id": "clip-04",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ नीला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-04-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Rani, du de Pandra, Sauru, Playbuck, Sai Mahatma",
+    "meanLogProb": -1.2243266701698303,
+    "latencyMs": 2711
+  },
+  {
+    "id": "clip-04",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ आठ नीला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-04-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "وانی گروتے پندرسالوک لے پر چائ",
+    "meanLogProb": -1.0899091471325268,
+    "latencyMs": 2662
+  },
+  {
+    "id": "clip-05",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ नौ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-05-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Rani, Dhu, De, Pandra, Sauru, Le, Dha,",
+    "meanLogProb": -1.0188309333541177,
+    "latencyMs": 2674
+  },
+  {
+    "id": "clip-05",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक साइज़ नौ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-05-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "ونیگ گلوٹے فندو اخسالوگ لے",
+    "meanLogProb": -1.0592051202600652,
+    "latencyMs": 2723
+  },
+  {
+    "id": "clip-06",
+    "lang": "hi",
+    "text": "वॉकिंग जूते दो हज़ार रुपये तक साइज़ सात सफ़ेद नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-06-faster.wav",
+    "model": "Whisper base",
+    "transcript": "مقینگ دو دیدو کمارو کلی بکس",
+    "meanLogProb": -1.2477650479836897,
+    "latencyMs": 4303
+  },
+  {
+    "id": "clip-06",
+    "lang": "hi",
+    "text": "वॉकिंग जूते दो हज़ार रुपये तक साइज़ सात सफ़ेद नहीं",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-06-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "مپیگ جو تے ہو پمار جو پلے پکھ",
+    "meanLogProb": -1.3855224414305254,
+    "latencyMs": 2815
+  },
+  {
+    "id": "clip-07",
+    "lang": "hi",
+    "text": "रनिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-07-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Rani, Dubei, Tamarru, Yadak, Saimak, Sa",
+    "meanLogProb": -1.1302141493017024,
+    "latencyMs": 3112
+  },
+  {
+    "id": "clip-07",
+    "lang": "hi",
+    "text": "रनिंग जूते एक हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-07-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "बाभाभाभाभाभाभ",
+    "meanLogProb": -0.7781463942744515,
+    "latencyMs": 4011
+  },
+  {
+    "id": "clip-08",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-08-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Rani, Dhu, De, Pandra, Tanaru, De, Sai, Sai,",
+    "meanLogProb": -0.9207503605972637,
+    "latencyMs": 3276
+  },
+  {
+    "id": "clip-08",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह हज़ार रुपये तक साइज़ आठ सफ़ेद नहीं",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-08-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "आपाभाभाभाभाभा",
+    "meanLogProb": -0.8884665776382793,
+    "latencyMs": 3855
+  },
+  {
+    "id": "clip-09",
+    "lang": "hi",
+    "text": "हेडफोन पंद्रह सौ रुपये तक काला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-09-faster.wav",
+    "model": "Whisper base",
+    "transcript": "www.infoam.nr",
+    "meanLogProb": -1.1754362149672075,
+    "latencyMs": 4193
+  },
+  {
+    "id": "clip-09",
+    "lang": "hi",
+    "text": "हेडफोन पंद्रह सौ रुपये तक काला नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-09-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "ये भूं पंदल व़ व",
+    "meanLogProb": -1.2041577263311907,
+    "latencyMs": 6597
+  },
+  {
+    "id": "clip-10",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-10-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Rani, Dhu, Teh, Pandra, Saurok, Leva, S",
+    "meanLogProb": -0.9265661456368186,
+    "latencyMs": 5715
+  },
+  {
+    "id": "clip-10",
+    "lang": "hi",
+    "text": "रनिंग जूते पंद्रह सौ रुपये तक सफ़ेद नहीं",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-10-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "وانیگ دو تی پندوہ صالو کلیتا",
+    "meanLogProb": -1.1696205464276401,
+    "latencyMs": 6149
+  },
+  {
+    "id": "clip-11",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size eight not white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-11-faster.wav",
+    "model": "Whisper base",
+    "transcript": "running to 11500, I hate not wide.",
+    "meanLogProb": -0.716997715143057,
+    "latencyMs": 6530
+  },
+  {
+    "id": "clip-11",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size eight not white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-11-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "running shoe number 15, with I hate not wife.",
+    "meanLogProb": -1.190472952524821,
+    "latencyMs": 6603
+  },
+  {
+    "id": "clip-12",
+    "lang": "en",
+    "text": "walking shoes under two thousand size seven not white",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-12-faster.wav",
+    "model": "Whisper base",
+    "transcript": "walking shoes under 2000 size 7 not wide",
+    "meanLogProb": -0.6460515477440574,
+    "latencyMs": 5884
+  },
+  {
+    "id": "clip-12",
+    "lang": "en",
+    "text": "walking shoes under two thousand size seven not white",
+    "expected": {
+      "budget": 2000,
+      "size": 7,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-12-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "walking to number 2000 times ever not live.",
+    "meanLogProb": -0.9594440758228302,
+    "latencyMs": 5315
+  },
+  {
+    "id": "clip-13",
+    "lang": "en",
+    "text": "running shoes under one thousand size eight no white",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-13-faster.wav",
+    "model": "Whisper base",
+    "transcript": "running Schumann at 1000, I hate no white.",
+    "meanLogProb": -0.8755755583445232,
+    "latencyMs": 2951
+  },
+  {
+    "id": "clip-13",
+    "lang": "en",
+    "text": "running shoes under one thousand size eight no white",
+    "expected": {
+      "budget": 1000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-13-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "running to them at 1000, I made no way.",
+    "meanLogProb": -0.8249487962041583,
+    "latencyMs": 2410
+  },
+  {
+    "id": "clip-14",
+    "lang": "en",
+    "text": "running shoes under fifteen thousand size eight avoid white",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-14-faster.wav",
+    "model": "Whisper base",
+    "transcript": "running shoe under 15,000 psi later void wide.",
+    "meanLogProb": -0.8608770796230861,
+    "latencyMs": 1904
+  },
+  {
+    "id": "clip-14",
+    "lang": "en",
+    "text": "running shoes under fifteen thousand size eight avoid white",
+    "expected": {
+      "budget": 15000,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-14-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "running to number 15,000, I made a noise wave.",
+    "meanLogProb": -0.9785232692956924,
+    "latencyMs": 2926
+  },
+  {
+    "id": "clip-15",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size nine no blue",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-15-faster.wav",
+    "model": "Whisper base",
+    "transcript": "running to under 1500 size I know you.",
+    "meanLogProb": -0.8348692208528519,
+    "latencyMs": 2270
+  },
+  {
+    "id": "clip-15",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred size nine no blue",
+    "expected": {
+      "budget": 1500,
+      "size": 9,
+      "exclude": [
+        "blue"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-15-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "running shoe under 15% with size I know blue.",
+    "meanLogProb": -1.0756171260561262,
+    "latencyMs": 2595
+  },
+  {
+    "id": "clip-16",
+    "lang": "en",
+    "text": "headphones under one thousand avoid black",
+    "expected": {
+      "budget": 1000,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "no_match"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-16-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Headphones under 1000 are void like.",
+    "meanLogProb": -0.7405043732036244,
+    "latencyMs": 2252
+  },
+  {
+    "id": "clip-16",
+    "lang": "en",
+    "text": "headphones under one thousand avoid black",
+    "expected": {
+      "budget": 1000,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "no_match"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-16-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "10-100-1000 noise left",
+    "meanLogProb": -1.5073610186576842,
+    "latencyMs": 2332
+  },
+  {
+    "id": "clip-17",
+    "lang": "en",
+    "text": "headphones under fifteen hundred no black",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-17-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Headphones under 1500 O-Black.",
+    "meanLogProb": -0.9099678559736772,
+    "latencyMs": 2240
+  },
+  {
+    "id": "clip-17",
+    "lang": "en",
+    "text": "headphones under fifteen hundred no black",
+    "expected": {
+      "budget": 1500,
+      "size": null,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-17-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "and the 115th with no luck.",
+    "meanLogProb": -1.0066486488689075,
+    "latencyMs": 2446
+  },
+  {
+    "id": "clip-18",
+    "lang": "en",
+    "text": "walking shoes under fifteen hundred size eight without white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-18-faster.wav",
+    "model": "Whisper base",
+    "transcript": "Walking shoe under 1500mm, I made without light.",
+    "meanLogProb": -0.8384376210825784,
+    "latencyMs": 2667
+  },
+  {
+    "id": "clip-18",
+    "lang": "en",
+    "text": "walking shoes under fifteen hundred size eight without white",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-18-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "walking 250km with side head without wife.",
+    "meanLogProb": -1.398524324099223,
+    "latencyMs": 2252
+  },
+  {
+    "id": "clip-19",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred or under fifteen thousand size eight no white",
+    "expected": {
+      "budget": null,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-19-faster.wav",
+    "model": "Whisper base",
+    "transcript": "running shoe under 1500 or under 15000, I may not know why",
+    "meanLogProb": -0.665445047266343,
+    "latencyMs": 2841
+  },
+  {
+    "id": "clip-19",
+    "lang": "en",
+    "text": "running shoes under fifteen hundred or under fifteen thousand size eight no white",
+    "expected": {
+      "budget": null,
+      "size": 8,
+      "exclude": [
+        "white"
+      ],
+      "state": "clarify"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-19-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "running tube under 15th and with full under 15th thousand time 8th no wife",
+    "meanLogProb": -0.9678342721678994,
+    "latencyMs": 2789
+  },
+  {
+    "id": "clip-20",
+    "lang": "en",
+    "text": "running shoes below fifteen hundred size eight avoid black",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster",
+    "path": "benchmark-stress/clip-20-faster.wav",
+    "model": "Whisper base",
+    "transcript": "running shoes below 1500, I made a void like.",
+    "meanLogProb": -0.8314986910138812,
+    "latencyMs": 2469
+  },
+  {
+    "id": "clip-20",
+    "lang": "en",
+    "text": "running shoes below fifteen hundred size eight avoid black",
+    "expected": {
+      "budget": 1500,
+      "size": 8,
+      "exclude": [
+        "black"
+      ],
+      "state": "ready"
+    },
+    "condition": "faster-noise",
+    "path": "benchmark-stress/clip-20-faster-noise.wav",
+    "model": "Whisper base",
+    "transcript": "running to below 15th and with time 8 and oi black.",
+    "meanLogProb": -1.0924351636101217,
+    "latencyMs": 3429
+  }
+]

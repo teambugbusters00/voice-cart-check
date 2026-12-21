@@ -1,0 +1,114 @@
+[
+  {
+    "model": "Whisper tiny",
+    "conditions": [
+      {
+        "condition": "faster",
+        "budget": {
+          "correct": 1,
+          "total": 19
+        },
+        "size": {
+          "correct": 1,
+          "total": 16
+        },
+        "exclusions": {
+          "correct": 3,
+          "total": 20
+        },
+        "p50Ms": 1478,
+        "p95Ms": 2280
+      },
+      {
+        "condition": "faster-noise",
+        "budget": {
+          "correct": 0,
+          "total": 19
+        },
+        "size": {
+          "correct": 0,
+          "total": 16
+        },
+        "exclusions": {
+          "correct": 0,
+          "total": 20
+        },
+        "p50Ms": 2049,
+        "p95Ms": 2693
+      }
+    ],
+    "ungatedHoldout": {
+      "total": 20,
+      "accepted": 1,
+      "wrongBudget": 0
+    },
+    "calibrationPolicy": "no cutoff",
+    "calibration": {
+      "c": null,
+      "total": 20,
+      "accepted": 0,
+      "wrongBudget": 0
+    },
+    "heldoutWithCutoff": {
+      "total": 20,
+      "accepted": 1,
+      "wrongBudget": 0
+    }
+  },
+  {
+    "model": "Whisper base",
+    "conditions": [
+      {
+        "condition": "faster",
+        "budget": {
+          "correct": 6,
+          "total": 19
+        },
+        "size": {
+          "correct": 1,
+          "total": 16
+        },
+        "exclusions": {
+          "correct": 1,
+          "total": 20
+        },
+        "p50Ms": 2951,
+        "p95Ms": 5884
+      },
+      {
+        "condition": "faster-noise",
+        "budget": {
+          "correct": 0,
+          "total": 19
+        },
+        "size": {
+          "correct": 0,
+          "total": 16
+        },
+        "exclusions": {
+          "correct": 0,
+          "total": 20
+        },
+        "p50Ms": 2926,
+        "p95Ms": 6597
+      }
+    ],
+    "ungatedHoldout": {
+      "total": 20,
+      "accepted": 4,
+      "wrongBudget": 0
+    },
+    "calibrationPolicy": "no cutoff",
+    "calibration": {
+      "c": null,
+      "total": 20,
+      "accepted": 2,
+      "wrongBudget": 0
+    },
+    "heldoutWithCutoff": {
+      "total": 20,
+      "accepted": 4,
+      "wrongBudget": 0
+    }
+  }
+]

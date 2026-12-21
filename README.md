@@ -37,3 +37,5 @@ node score-asr.mjs
 Live prototype: https://voice-cart-check.onrender.com/
 
 [Measured Tiny vs Base comparison and limitations](BENCHMARK.md)
+
+[Additional faster-speech stress test and calibration check](STRESS-BENCHMARK.md)
