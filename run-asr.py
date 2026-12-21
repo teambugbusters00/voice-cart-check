@@ -12,7 +12,7 @@ p.add_argument("--audio",default="benchmark-audio")
 p.add_argument("--tiny",default="tiny")
 p.add_argument("--base",default="base")
 p.add_argument("--out",default="benchmark-raw.json")
-p.add_argument("--max-new-tokens",type=int,default=40)
+p.add_argument("--max-new-tokens",type=int,default=0)
 a=p.parse_args()
 manifest=json.loads((pathlib.Path(a.audio)/"manifest.json").read_text())
 rows=[]
