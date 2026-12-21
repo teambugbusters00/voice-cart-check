@@ -55,8 +55,12 @@ export async function compare(clips,key,request=fetch){
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
  const clips=JSON.parse(await readFile(new URL('./groq-clips.json',import.meta.url),'utf8'));
- const report=await compare(clips,process.env.GROQ_API_KEY);
+ const key=process.env.GROQ_API_KEY;
+ const realStarted=Date.now();
+ await writeReal(key,MODELS,transcribe);
+ // Each pack has eight calls per model. Separate the packs by a full RPM window.
+ if(key)await new Promise(resolve=>setTimeout(resolve,Math.max(0,65000-(Date.now()-realStarted))));
+ const report=await compare(clips,key);
  await writeFile('groq-report.json',JSON.stringify(report,null,2)+'\n');
  console.log('Groq benchmark report: '+report.status);
- await writeReal(process.env.GROQ_API_KEY,MODELS,transcribe);
 }
