@@ -38,3 +38,13 @@ test('English negation attaches to the following color, not both',()=>{
  const r=evaluate('white not black running shoes under ₹1500 size 8');
  assert.equal(r.state,'ready');assert.equal(r.constraints.preferred,'white');assert.deepEqual(r.constraints.exclude,['black']);
 });
+
+test('clarification only accepts a budget actually heard and cannot bypass other checks',()=>{
+ const text='running shoes under ₹1500 or under ₹15000, size 8, no white';
+ const blocked=evaluate(text);
+ assert.deepEqual(blocked.budgetOptions,[1500,15000]);assert.equal(blocked.state,'clarify');
+ assert.equal(evaluate(text,{confirmedBudget:1200}).state,'clarify');
+ const confirmed=evaluate(text,{confirmedBudget:1500});
+ assert.equal(confirmed.state,'ready');assert.ok(confirmed.options.every(x=>x.price<=1500&&x.color!=='white'));
+ assert.equal(evaluate('running shoes under ₹1500 or under ₹15000',{confirmedBudget:1500}).state,'clarify');
+});
