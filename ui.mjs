@@ -3,21 +3,6 @@ import {evaluate,speechBudgetDecision,spokenBudget} from './engine.mjs';
 const by=id=>document.getElementById(id);
 const transcript=by('transcript'), speech=by('speech-status'), output=by('status');
 let voiceSample=null, player=null, heard=null, revision=0;
-const AUDIO_SERVICE='https://voice-cart-check-tts.onrender.com';
-const hostedClips=new Map();
-const triedClips=new Set();
-function warmHostedAudio(sample){
- if(triedClips.has(sample)||location.origin!=='https://voice-cart-check.onrender.com')return;
- triedClips.add(sample);
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),11000);
- fetch(AUDIO_SERVICE+'/api/speak/'+sample,{signal:controller.signal,credentials:'omit'})
-  .then(response=>{
-    if(!response.ok||!response.headers.get('Content-Type')?.startsWith('audio/'))throw new Error('Audio unavailable');
-    return response.blob();
-  }).then(blob=>{if(blob.size>0&&blob.size<=1000000)hostedClips.set(sample,URL.createObjectURL(blob));})
-  .catch(()=>{triedClips.delete(sample);}).finally(()=>clearTimeout(timeout));
-}
 const cash=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
 function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
 function clear(status='Request changed. Check it again.'){
@@ -129,8 +114,7 @@ by('hear').addEventListener('click',async ()=>{
  if(player)player.pause();
  try {
    const sample=voiceSample;
-   warmHostedAudio(sample);
-   player=new Audio(hostedClips.get(sample)??('data:audio/mpeg;base64,'+VOICE_PROMPTS[sample]));
+   player=new Audio('data:audio/mpeg;base64,'+VOICE_PROMPTS[sample]);
    await player.play();
  } catch {
    speech.textContent='Audio playback was blocked. The full result is shown in text.';
