@@ -87,5 +87,5 @@ export async function runReal(key,models,transcribe,load=subset){
 export async function writeReal(key,models,transcribe){
  const report=await runReal(key,models,transcribe);
  await writeFile('groq-real-report.json',JSON.stringify(report,null,2)+'\n');
- console.log('MUCS real benchmark: '+report.status+(report.reason?' ('+report.reason+')':''));
+ console.log('MUCS aggregate only: '+JSON.stringify({status:report.status,n:report.n,attempted:report.attempted,reason:report.reason,results:report.results}));
 }
